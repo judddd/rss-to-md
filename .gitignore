@@ -1,0 +1,31 @@
+# 编译输出
+rss-md-service
+rss-md-service.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 测试二进制文件
+*.test
+
+# 输出目录
+output/
+*.md
+
+# Go 工作区文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 依赖
+vendor/
+
+# 日志文件
+*.log
+
+# 配置文件（如果包含敏感信息）
+# config.yaml
+

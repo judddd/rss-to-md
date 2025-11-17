@@ -1,0 +1,18 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+storage:
+  base_dir: "./output"  # RSS Markdown 文件存储根目录
+
+feeds:
+  - name: "elasticsearch-lab-feed"
+    url: "https://www.elastic.co/search-labs/rss/feed"
+  
+  - name: "elasitcsearch-blog-feed"
+    url: "https://www.elastic.co/blog/feed"
+
+scheduler:
+  enabled: false
+  cron: "0 0 2 * * *"  # 每天凌晨 2 点执行（秒 分 时 日 月 周）
+

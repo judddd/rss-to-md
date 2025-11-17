@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+storage:
+  base_dir: "./output"  # RSS Markdown 文件存储根目录
+
+# RSS 源配置示例
+feeds:
+  # 技术新闻
+  - name: "tech-crunch"
+    url: "https://techcrunch.com/feed/"
+  
+  # Hacker News
+  - name: "hacker-news"
+    url: "https://hnrss.org/frontpage"
+  
+  # 示例：添加更多 RSS 源
+  # - name: "your-feed-name"
+  #   url: "https://example.com/feed.xml"
+
+# 定时任务配置
+scheduler:
+  enabled: true
+  cron: "0 0 2 * * *"  # 每天凌晨 2 点执行（秒 分 时 日 月 周）
+  # 其他 cron 示例：
+  # "0 0 */6 * * *"  # 每 6 小时
+  # "0 0 9,18 * * *"  # 每天 9 点和 18 点
+  # "0 */30 * * * *"  # 每 30 分钟
+

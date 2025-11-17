@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSS 转 Markdown 服务</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📰 RSS 转 Markdown 服务</h1>
+            <p class="subtitle">将 RSS 源转换为 Markdown 格式并存储到本地</p>
+        </header>
+
+        <div class="status-section">
+            <h2>同步状态</h2>
+            <div id="status-card" class="card">
+                <div class="status-info">
+                    <div class="status-item">
+                        <span class="label">运行状态:</span>
+                        <span id="is-running" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">上次同步:</span>
+                        <span id="last-sync" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">当前 RSS 源:</span>
+                        <span id="current-feed" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">进度:</span>
+                        <span id="progress" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">成功:</span>
+                        <span id="success-count" class="value success">0</span>
+                        <span class="label">失败:</span>
+                        <span id="failed-count" class="value error">0</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="sync-all-btn" class="btn btn-primary" onclick="syncAll()">全量同步</button>
+                    <button id="sync-incremental-btn" class="btn btn-secondary"
+                        onclick="syncIncremental()">增量同步</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="feeds-section">
+            <h2>RSS 源列表</h2>
+            <div id="feeds-container" class="feeds-grid">
+                <!-- RSS 源列表将在这里动态加载 -->
+            </div>
+        </div>
+
+        <div id="feed-detail-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title">RSS 源详情</h2>
+                <div id="modal-body">
+                    <!-- 文件列表将在这里显示 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
